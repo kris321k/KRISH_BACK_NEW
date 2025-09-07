@@ -2,7 +2,8 @@
 import React, { useEffect, useState, useContext, useRef } from "react";
 import { AuthContext } from "./Auth";
 
-const API = process.env.REACT_APP_API_BASE_URL || "http://localhost:5000/api";
+const API = process.env.REACT_APP_API_BASE_URL || "http://localhost:5000";
+
 
 // --- A. New Privacy Modal Component ---
 const PrivacyModal = ({ onClose }) => (
@@ -30,7 +31,7 @@ const Chatbot = () => {
   const [sending, setSending] = useState(false);
   const [typing, setTyping] = useState(false);
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
-  
+
   // Cooldown timer state
   const [cooldown, setCooldown] = useState(0);
   const [isNextDisabled, setIsNextDisabled] = useState(false);
@@ -119,7 +120,7 @@ const Chatbot = () => {
   return (
     <>
       {showPrivacyModal && <PrivacyModal onClose={handleCloseModal} />}
-      
+
       <div className="chatbot-root">
         <header className="chat-header">
           <div className="title">Roy T. AA 12 Steps Guide</div>
@@ -134,13 +135,13 @@ const Chatbot = () => {
 
             {messages.map((m, idx) => (
               <div key={m.id || idx} className={`bubble ${m.sender === "bot" ? "bot" : "user"}`}>
-                {m.text && <div className="bubble-text" dangerouslySetInnerHTML={{__html: m.text.replace(/\n/g, "<br/>")}} />}
+                {m.text && <div className="bubble-text" dangerouslySetInnerHTML={{ __html: m.text.replace(/\n/g, "<br/>") }} />}
                 {m.images?.map((src, i) => <img key={i} src={src} alt={`Attachment ${i}`} className="chat-image" />)}
                 {m.attachments?.map((att, i) => (
                   <div key={i} className="attachment">
-                    {att.type === "audio" && <audio controls src={att.url} style={{width: '100%'}} />}
-                    {att.type === "video" && <video controls src={att.url} style={{maxWidth: "100%"}} />}
-                    {att.type === "pdf" && <a href={att.url} target="_blank" rel="noreferrer">View {att.caption || 'PDF'}</a>}
+                    {att.type === "audio" && <audio controls src={`${API}${att.url}`} style={{ width: '100%' }} />}
+                    {att.type === "video" && <video controls src={`${API}${att.url}`} style={{ maxWidth: "100%" }} />}
+                    {att.type === "pdf" && <a href={`${API}${att.url}`} target="_blank" rel="noreferrer">View {att.caption || 'PDF'}</a>}
                   </div>
                 ))}
               </div>
